@@ -1,0 +1,267 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IV 龙宫掘金 | 本周财报量化策略</title>
+    <style>
+        body { background-color: #121212; color: #E0E0E0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; margin: 0; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .header { text-align: center; padding: 40px 0; border-bottom: 1px solid #333; margin-bottom: 30px; }
+        .header h1 { color: #00FFB2; margin: 0; font-size: 2.5em; text-transform: uppercase; letter-spacing: 2px; }
+        .card { background-color: #1E1E1E; border-radius: 8px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.3); border-left: 4px solid #00FFB2; }
+        .stock-title { font-size: 1.5em; font-weight: bold; color: #FFF; display: flex; justify-content: space-between; }
+        .stock-meta { color: #888; font-size: 0.9em; margin-top: 10px; }
+        .setups { display: flex; gap: 20px; margin-top: 20px; }
+        .setup-card { background-color: #2A2A2A; padding: 15px; border-radius: 6px; flex: 1; }
+        .setup-title { font-weight: bold; border-bottom: 1px solid #444; padding-bottom: 5px; margin-bottom: 10px; }
+        .setup-data { font-family: monospace; font-size: 1.1em; }
+        .sell { color: #FF5252; }
+        .buy { color: #4CAF50; }
+        .stop-loss { font-size: 0.8em; color: #FFC107; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>IV 龙宫掘金 (Iron Condor)</h1>
+            <p>基于富途真实的期权链定价，机器无情筛选本周财报高胜率猎物</p>
+            <p>生成时间: 2026-03-28 (周末测试版)</p>
+        </div>
+        
+        
+    <div class="card">
+        <div class="stock-title">
+            <span>MU (3月31日)</span>
+            <span style="color: #00FFB2;">现价: $357.22</span>
+        </div>
+        <div class="stock-meta">
+            逻辑: 存储芯片复苏，AI强预期 | 期权预期移动 (EM): ±8.0% (±$28.58)
+        </div>
+        <div class="setups">
+    
+            <div class="setup-card">
+                <div class="setup-title" style="color: #4CAF50">铁壁阵 (A)</div>
+                <div class="setup-data">
+                    <span class="buy">Buy Call: $408.0</span><br>
+                    <span class="sell">Sell Call: $403.0</span><br>
+                    <span style="color: #666;">--------- 现价 ---------</span><br>
+                    <span class="sell">Sell Put: $311.0</span><br>
+                    <span class="buy">Buy Put: $306.0</span>
+                </div>
+                <div class="stop-loss">风控: 浮亏达权利金的50%无条件平仓</div>
+            </div>
+        
+            <div class="setup-card">
+                <div class="setup-title" style="color: #FFC107">均衡阵 (B)</div>
+                <div class="setup-data">
+                    <span class="buy">Buy Call: $399.0</span><br>
+                    <span class="sell">Sell Call: $394.0</span><br>
+                    <span style="color: #666;">--------- 现价 ---------</span><br>
+                    <span class="sell">Sell Put: $320.0</span><br>
+                    <span class="buy">Buy Put: $315.0</span>
+                </div>
+                <div class="stop-loss">风控: 浮亏达权利金的50%无条件平仓</div>
+            </div>
+        
+            <div class="setup-card">
+                <div class="setup-title" style="color: #FF5252">搏杀阵 (C)</div>
+                <div class="setup-data">
+                    <span class="buy">Buy Call: $391.0</span><br>
+                    <span class="sell">Sell Call: $386.0</span><br>
+                    <span style="color: #666;">--------- 现价 ---------</span><br>
+                    <span class="sell">Sell Put: $329.0</span><br>
+                    <span class="buy">Buy Put: $324.0</span>
+                </div>
+                <div class="stop-loss">风控: 浮亏达权利金的50%无条件平仓</div>
+            </div>
+        </div></div>
+    <div class="card">
+        <div class="stock-title">
+            <span>LULU (4月2日)</span>
+            <span style="color: #00FFB2;">现价: $145.85</span>
+        </div>
+        <div class="stock-meta">
+            逻辑: 北美消费疲软，股价下行空间有限 | 期权预期移动 (EM): ±10.0% (±$14.59)
+        </div>
+        <div class="setups">
+    
+            <div class="setup-card">
+                <div class="setup-title" style="color: #4CAF50">铁壁阵 (A)</div>
+                <div class="setup-data">
+                    <span class="buy">Buy Call: $174.0</span><br>
+                    <span class="sell">Sell Call: $169.0</span><br>
+                    <span style="color: #666;">--------- 现价 ---------</span><br>
+                    <span class="sell">Sell Put: $123.0</span><br>
+                    <span class="buy">Buy Put: $118.0</span>
+                </div>
+                <div class="stop-loss">风控: 浮亏达权利金的50%无条件平仓</div>
+            </div>
+        
+            <div class="setup-card">
+                <div class="setup-title" style="color: #FFC107">均衡阵 (B)</div>
+                <div class="setup-data">
+                    <span class="buy">Buy Call: $170.0</span><br>
+                    <span class="sell">Sell Call: $165.0</span><br>
+                    <span style="color: #666;">--------- 现价 ---------</span><br>
+                    <span class="sell">Sell Put: $127.0</span><br>
+                    <span class="buy">Buy Put: $122.0</span>
+                </div>
+                <div class="stop-loss">风控: 浮亏达权利金的50%无条件平仓</div>
+            </div>
+        
+            <div class="setup-card">
+                <div class="setup-title" style="color: #FF5252">搏杀阵 (C)</div>
+                <div class="setup-data">
+                    <span class="buy">Buy Call: $165.0</span><br>
+                    <span class="sell">Sell Call: $160.0</span><br>
+                    <span style="color: #666;">--------- 现价 ---------</span><br>
+                    <span class="sell">Sell Put: $131.0</span><br>
+                    <span class="buy">Buy Put: $126.0</span>
+                </div>
+                <div class="stop-loss">风控: 浮亏达权利金的50%无条件平仓</div>
+            </div>
+        </div></div>
+    <div class="card">
+        <div class="stock-title">
+            <span>RH (3月31日)</span>
+            <span style="color: #00FFB2;">现价: $130.85</span>
+        </div>
+        <div class="stock-meta">
+            逻辑: 高端家居，管理层指引极度波动 | 期权预期移动 (EM): ±18.0% (±$23.55)
+        </div>
+        <div class="setups">
+    
+            <div class="setup-card">
+                <div class="setup-title" style="color: #4CAF50">铁壁阵 (A)</div>
+                <div class="setup-data">
+                    <span class="buy">Buy Call: $174.0</span><br>
+                    <span class="sell">Sell Call: $169.0</span><br>
+                    <span style="color: #666;">--------- 现价 ---------</span><br>
+                    <span class="sell">Sell Put: $93.0</span><br>
+                    <span class="buy">Buy Put: $88.0</span>
+                </div>
+                <div class="stop-loss">风控: 浮亏达权利金的50%无条件平仓</div>
+            </div>
+        
+            <div class="setup-card">
+                <div class="setup-title" style="color: #FFC107">均衡阵 (B)</div>
+                <div class="setup-data">
+                    <span class="buy">Buy Call: $166.0</span><br>
+                    <span class="sell">Sell Call: $161.0</span><br>
+                    <span style="color: #666;">--------- 现价 ---------</span><br>
+                    <span class="sell">Sell Put: $100.0</span><br>
+                    <span class="buy">Buy Put: $95.0</span>
+                </div>
+                <div class="stop-loss">风控: 浮亏达权利金的50%无条件平仓</div>
+            </div>
+        
+            <div class="setup-card">
+                <div class="setup-title" style="color: #FF5252">搏杀阵 (C)</div>
+                <div class="setup-data">
+                    <span class="buy">Buy Call: $159.0</span><br>
+                    <span class="sell">Sell Call: $154.0</span><br>
+                    <span style="color: #666;">--------- 现价 ---------</span><br>
+                    <span class="sell">Sell Put: $107.0</span><br>
+                    <span class="buy">Buy Put: $102.0</span>
+                </div>
+                <div class="stop-loss">风控: 浮亏达权利金的50%无条件平仓</div>
+            </div>
+        </div></div>
+    <div class="card">
+        <div class="stock-title">
+            <span>STZ (4月8日)</span>
+            <span style="color: #00FFB2;">现价: $151.40</span>
+        </div>
+        <div class="stock-meta">
+            逻辑: 啤酒销量强劲，现金流避险标的 | 期权预期移动 (EM): ±7.0% (±$10.60)
+        </div>
+        <div class="setups">
+    
+            <div class="setup-card">
+                <div class="setup-title" style="color: #4CAF50">铁壁阵 (A)</div>
+                <div class="setup-data">
+                    <span class="buy">Buy Call: $173.0</span><br>
+                    <span class="sell">Sell Call: $168.0</span><br>
+                    <span style="color: #666;">--------- 现价 ---------</span><br>
+                    <span class="sell">Sell Put: $134.0</span><br>
+                    <span class="buy">Buy Put: $129.0</span>
+                </div>
+                <div class="stop-loss">风控: 浮亏达权利金的50%无条件平仓</div>
+            </div>
+        
+            <div class="setup-card">
+                <div class="setup-title" style="color: #FFC107">均衡阵 (B)</div>
+                <div class="setup-data">
+                    <span class="buy">Buy Call: $170.0</span><br>
+                    <span class="sell">Sell Call: $165.0</span><br>
+                    <span style="color: #666;">--------- 现价 ---------</span><br>
+                    <span class="sell">Sell Put: $138.0</span><br>
+                    <span class="buy">Buy Put: $133.0</span>
+                </div>
+                <div class="stop-loss">风控: 浮亏达权利金的50%无条件平仓</div>
+            </div>
+        
+            <div class="setup-card">
+                <div class="setup-title" style="color: #FF5252">搏杀阵 (C)</div>
+                <div class="setup-data">
+                    <span class="buy">Buy Call: $167.0</span><br>
+                    <span class="sell">Sell Call: $162.0</span><br>
+                    <span style="color: #666;">--------- 现价 ---------</span><br>
+                    <span class="sell">Sell Put: $141.0</span><br>
+                    <span class="buy">Buy Put: $136.0</span>
+                </div>
+                <div class="stop-loss">风控: 浮亏达权利金的50%无条件平仓</div>
+            </div>
+        </div></div>
+    <div class="card">
+        <div class="stock-title">
+            <span>WBA (4月3日)</span>
+            <span style="color: #00FFB2;">现价: $100.00</span>
+        </div>
+        <div class="stock-meta">
+            逻辑: 传统药房转型，波动极小 | 期权预期移动 (EM): ±5.0% (±$5.00)
+        </div>
+        <div class="setups">
+    
+            <div class="setup-card">
+                <div class="setup-title" style="color: #4CAF50">铁壁阵 (A)</div>
+                <div class="setup-data">
+                    <span class="buy">Buy Call: $113.0</span><br>
+                    <span class="sell">Sell Call: $108.0</span><br>
+                    <span style="color: #666;">--------- 现价 ---------</span><br>
+                    <span class="sell">Sell Put: $92.0</span><br>
+                    <span class="buy">Buy Put: $87.0</span>
+                </div>
+                <div class="stop-loss">风控: 浮亏达权利金的50%无条件平仓</div>
+            </div>
+        
+            <div class="setup-card">
+                <div class="setup-title" style="color: #FFC107">均衡阵 (B)</div>
+                <div class="setup-data">
+                    <span class="buy">Buy Call: $111.0</span><br>
+                    <span class="sell">Sell Call: $106.0</span><br>
+                    <span style="color: #666;">--------- 现价 ---------</span><br>
+                    <span class="sell">Sell Put: $94.0</span><br>
+                    <span class="buy">Buy Put: $89.0</span>
+                </div>
+                <div class="stop-loss">风控: 浮亏达权利金的50%无条件平仓</div>
+            </div>
+        
+            <div class="setup-card">
+                <div class="setup-title" style="color: #FF5252">搏杀阵 (C)</div>
+                <div class="setup-data">
+                    <span class="buy">Buy Call: $110.0</span><br>
+                    <span class="sell">Sell Call: $105.0</span><br>
+                    <span style="color: #666;">--------- 现价 ---------</span><br>
+                    <span class="sell">Sell Put: $95.0</span><br>
+                    <span class="buy">Buy Put: $90.0</span>
+                </div>
+                <div class="stop-loss">风控: 浮亏达权利金的50%无条件平仓</div>
+            </div>
+        </div></div>
+
+    </div>
+</body>
+</html>
