@@ -4,7 +4,7 @@ from iv_core import calculate_expected_move, generate_iron_condor_setups, calcul
 import json
 from datetime import datetime
 
-VERSION = "v1.2.0-H5"
+VERSION = "v1.2.1-H5"
 GENERATED_AT = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 WEEK_START = "2026-03-30"
 WEEK_END = "2026-04-03"
@@ -235,14 +235,27 @@ html = f"""<!DOCTYPE html>
             const isMobile = window.innerWidth <= 768;
             new Chart(ctx, {{
                 type: 'line',
-                data: {{ labels: data.labels, datasets: [{{ label: '盈亏 (P&L)', data: data.values, borderColor: data.maxProfit > 0 ? '#4CAF50' : '#FF5252', backgroundColor: data.maxProfit > 0 ? 'rgba(76, 175, 80, 0.1)' : 'rgba(255, 82, 82, 0.1)', fill: true, tension: 0.4, pointRadius: isMobile ? 0 : 0, borderWidth: isMobile ? 2 : 2 }}] }},
+                data: {{ labels: data.labels, datasets: [{{ label: '盈亏 (P&L)', data: data.values, borderColor: data.maxProfit > 0 ? '#4CAF50' : '#FF5252', backgroundColor: data.maxProfit > 0 ? 'rgba(76, 175, 80, 0.1)' : 'rgba(255, 82, 82, 0.1)', fill: true, tension: 0.4, pointRadius: 0, borderWidth: 2 }}] }},
                 options: {{ 
                     responsive: true, 
                     maintainAspectRatio: false, 
                     plugins: {{ legend: {{ display: false }}, tooltip: {{ enabled: true, mode: 'index', intersect: false }} }},
                     scales: {{ 
-                        x: {{ grid: {{ color: '#333', display: isMobile }}, ticks: {{ color: '#888', maxRotation: 45, minRotation: 45, display: !isMobile }} }},
-                        y: {{ grid: {{ color: '#333' }}, ticks: {{ color: '#888' }} }}
+                        x: {{ 
+                            grid: {{ color: '#333' }}, 
+                            ticks: {{ 
+                                color: '#888', 
+                                display: true, // Always display
+                                autoSkip: true,
+                                maxTicksLimit: isMobile ? 6 : 10,
+                                maxRotation: isMobile ? 45 : 0,
+                                minRotation: isMobile ? 45 : 0
+                            }}
+                        }},
+                        y: {{ 
+                            grid: {{ color: '#333' }}, 
+                            ticks: {{ color: '#888' }}
+                        }}
                     }},
                     interaction: {{ mode: 'nearest', axis: 'x', intersect: false }}
                 }}

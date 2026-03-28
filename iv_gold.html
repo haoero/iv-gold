@@ -91,8 +91,8 @@
     <h1>IV 龙宫掘金</h1>
     <p class="subtitle">基于富途真实期权链定价 · 机器无情筛选本周财报高胜率猎物</p>
     <div class="meta-info">
-        <span>📅 2026-03-28 23:54:21</span>
-        <span>🏷️ v1.2.0-H5</span>
+        <span>📅 2026-03-29 00:15:44</span>
+        <span>🏷️ v1.2.1-H5</span>
         <span>📊 2026-03-30 ~ 2026-04-03</span>
     </div>
 </div>
@@ -576,14 +576,27 @@
             const isMobile = window.innerWidth <= 768;
             new Chart(ctx, {
                 type: 'line',
-                data: { labels: data.labels, datasets: [{ label: '盈亏 (P&L)', data: data.values, borderColor: data.maxProfit > 0 ? '#4CAF50' : '#FF5252', backgroundColor: data.maxProfit > 0 ? 'rgba(76, 175, 80, 0.1)' : 'rgba(255, 82, 82, 0.1)', fill: true, tension: 0.4, pointRadius: isMobile ? 0 : 0, borderWidth: isMobile ? 2 : 2 }] },
+                data: { labels: data.labels, datasets: [{ label: '盈亏 (P&L)', data: data.values, borderColor: data.maxProfit > 0 ? '#4CAF50' : '#FF5252', backgroundColor: data.maxProfit > 0 ? 'rgba(76, 175, 80, 0.1)' : 'rgba(255, 82, 82, 0.1)', fill: true, tension: 0.4, pointRadius: 0, borderWidth: 2 }] },
                 options: { 
                     responsive: true, 
                     maintainAspectRatio: false, 
                     plugins: { legend: { display: false }, tooltip: { enabled: true, mode: 'index', intersect: false } },
                     scales: { 
-                        x: { grid: { color: '#333', display: isMobile }, ticks: { color: '#888', maxRotation: 45, minRotation: 45, display: !isMobile } },
-                        y: { grid: { color: '#333' }, ticks: { color: '#888' } }
+                        x: { 
+                            grid: { color: '#333' }, 
+                            ticks: { 
+                                color: '#888', 
+                                display: true, // Always display
+                                autoSkip: true,
+                                maxTicksLimit: isMobile ? 6 : 10,
+                                maxRotation: isMobile ? 45 : 0,
+                                minRotation: isMobile ? 45 : 0
+                            }
+                        },
+                        y: { 
+                            grid: { color: '#333' }, 
+                            ticks: { color: '#888' }
+                        }
                     },
                     interaction: { mode: 'nearest', axis: 'x', intersect: false }
                 }
