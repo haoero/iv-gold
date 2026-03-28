@@ -4,7 +4,7 @@ from iv_core import calculate_expected_move, generate_iron_condor_setups, calcul
 import json
 from datetime import datetime
 
-VERSION = "v1.1.0"
+VERSION = "v1.2.0-H5"
 GENERATED_AT = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 WEEK_START = "2026-03-30"
 WEEK_END = "2026-04-03"
@@ -53,12 +53,12 @@ quote_ctx.close()
 # Build HTML
 header_html = f"""
 <div class="header">
-    <h1>IV 龙宫掘金 (Iron Condor)</h1>
-    <p style="color: #888;">基于富途真实期权链定价 · 机器无情筛选本周财报高胜率猎物</p>
+    <h1>IV 龙宫掘金</h1>
+    <p class="subtitle">基于富途真实期权链定价 · 机器无情筛选本周财报高胜率猎物</p>
     <div class="meta-info">
-        <span>📅 生成时间：{GENERATED_AT}</span>
-        <span>🏷️ 版本：{VERSION}</span>
-        <span>📊 财报周期：{WEEK_START} ~ {WEEK_END}</span>
+        <span>📅 {GENERATED_AT}</span>
+        <span>🏷️ {VERSION}</span>
+        <span>📊 {WEEK_START} ~ {WEEK_END}</span>
     </div>
 </div>
 """
@@ -68,11 +68,12 @@ for r in results:
     card = f"""
     <div class="card">
         <div class="stock-title">
-            <span>{r['symbol']} <span style="font-size: 0.7em; color: #888;">({r['date']})</span></span>
-            <span style="color: #00FFB2;">现价：{r['price']}</span>
+            <span>{r['symbol']} <span class="stock-date">({r['date']})</span></span>
+            <span class="stock-price">{r['price']}</span>
         </div>
         <div class="stock-meta">
-            📌 逻辑：{r['desc']} &nbsp;&nbsp;|&nbsp;&nbsp; 📈 期权预期移动 (EM): {r['expected_move']}
+            📌 {r['desc']} <br>
+            📈 EM: {r['expected_move']}
         </div>
     """
     
@@ -108,26 +109,28 @@ for r in results:
             <div class="setup-card" style="border-left: 3px solid {color};">
                 <div class="setup-header">
                     <div class="setup-title" style="color: {color}">{setup_name}</div>
-                    <div style="color: #888; font-size: 0.85em;">{risk_label}</div>
+                    <div class="risk-label">{risk_label}</div>
                 </div>
                 <div class="setup-layout">
-                    <div>
+                    <div class="strikes-section">
                         <div class="setup-strikes">
                             <span class="buy">📈 Buy Call: ${data['buy_call']:.1f}</span><br>
                             <span class="sell">📉 Sell Call: ${data['sell_call']:.1f}</span><br>
-                            <span style="color: #666;">────────── 现价 {r['price']} ──────────</span><br>
+                            <span class="current-price">────────── 现价 {r['price']} ──────────</span><br>
                             <span class="sell">📉 Sell Put: ${data['sell_put']:.1f}</span><br>
                             <span class="buy">📈 Buy Put: ${data['buy_put']:.1f}</span>
                         </div>
                         <div class="setup-metrics">
-                            <div class="metric-row"><span class="metric-label">预期收益 (净权利金)</span><span class="metric-value profit">+${data['net_premium']:.2f}</span></div>
-                            <div class="metric-row"><span class="metric-label">购买力占用 (保证金)</span><span class="metric-value">${data['margin_required']:.2f}</span></div>
-                            <div class="metric-row"><span class="metric-label">最大亏损 (止损线)</span><span class="metric-value loss">-${data['max_loss']:.2f}</span></div>
-                            <div class="metric-row"><span class="metric-label">收益率 (ROI)</span><span class="metric-value profit">{data['roi']:.1f}%</span></div>
+                            <div class="metric-row"><span class="metric-label">预期收益</span><span class="metric-value profit">+${data['net_premium']:.2f}</span></div>
+                            <div class="metric-row"><span class="metric-label">保证金占用</span><span class="metric-value">${data['margin_required']:.2f}</span></div>
+                            <div class="metric-row"><span class="metric-label">最大亏损</span><span class="metric-value loss">-${data['max_loss']:.2f}</span></div>
+                            <div class="metric-row"><span class="metric-label">ROI</span><span class="metric-value profit">{data['roi']:.1f}%</span></div>
                         </div>
-                        <div class="stop-loss">⚠️ 风控纪律：浮亏达权利金的 50% 无条件平仓 (约 -${data['stop_loss_amount']:.2f})</div>
+                        <div class="stop-loss">⚠️ 浮亏达 50% 无条件平仓 (-${data['stop_loss_amount']:.2f})</div>
                     </div>
-                    <div class="chart-container"><canvas class="pnl-chart" data-chart-data='{chart_data}'></canvas></div>
+                    <div class="chart-section">
+                        <div class="chart-container"><canvas class="pnl-chart" data-chart-data='{chart_data}'></canvas></div>
+                    </div>
                 </div>
             </div>
         """
@@ -138,35 +141,86 @@ html = f"""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>IV 龙宫掘金 | 本周财报量化策略</title>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
-        body {{ background-color: #121212; color: #E0E0E0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 20px; }}
-        .container {{ max-width: 1400px; margin: 0 auto; }}
-        .header {{ text-align: center; padding: 40px 0; border-bottom: 1px solid #333; margin-bottom: 30px; }}
-        .header h1 {{ color: #00FFB2; margin: 0; font-size: 2.5em; text-transform: uppercase; letter-spacing: 2px; }}
-        .meta-info {{ color: #888; font-size: 0.85em; margin-top: 15px; }}
-        .meta-info span {{ margin: 0 15px; }}
-        .card {{ background-color: #1E1E1E; border-radius: 8px; padding: 25px; margin-bottom: 30px; box-shadow: 0 4px 6px rgba(0,0,0,0.3); border-left: 4px solid #00FFB2; }}
-        .stock-title {{ font-size: 1.6em; font-weight: bold; color: #FFF; display: flex; justify-content: space-between; align-items: center; }}
-        .stock-meta {{ color: #888; font-size: 0.95em; margin-top: 12px; padding-bottom: 15px; border-bottom: 1px solid #333; }}
-        .setup-card {{ background-color: #2A2A2A; padding: 20px; border-radius: 8px; margin-top: 20px; border: 1px solid #333; }}
-        .setup-header {{ display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }}
-        .setup-title {{ font-weight: bold; font-size: 1.2em; }}
-        .setup-layout {{ display: grid; grid-template-columns: 1fr 1.5fr; gap: 20px; }}
-        .setup-strikes {{ font-family: monospace; font-size: 1.05em; line-height: 1.8; }}
-        .setup-metrics {{ background-color: #1a1a1a; padding: 15px; border-radius: 6px; margin-top: 15px; }}
-        .metric-row {{ display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #333; }}
+        * {{ box-sizing: border-box; -webkit-tap-highlight-color: transparent; }}
+        body {{ background-color: #121212; color: #E0E0E0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; margin: 0; padding: 15px; line-height: 1.5; }}
+        .container {{ max-width: 100%; margin: 0 auto; }}
+        
+        /* Header */
+        .header {{ text-align: center; padding: 25px 0; border-bottom: 1px solid #333; margin-bottom: 20px; }}
+        .header h1 {{ color: #00FFB2; margin: 0; font-size: 1.8em; text-transform: uppercase; letter-spacing: 1px; }}
+        .subtitle {{ color: #888; font-size: 0.85em; margin: 10px 0 0 0; }}
+        .meta-info {{ color: #888; font-size: 0.75em; margin-top: 12px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }}
+        .meta-info span {{ background: #1a1a1a; padding: 4px 8px; border-radius: 4px; }}
+        
+        /* Cards */
+        .card {{ background-color: #1E1E1E; border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.3); border-left: 4px solid #00FFB2; }}
+        .stock-title {{ font-size: 1.3em; font-weight: bold; color: #FFF; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }}
+        .stock-date {{ font-size: 0.6em; color: #888; font-weight: normal; }}
+        .stock-price {{ color: #00FFB2; font-size: 0.9em; }}
+        .stock-meta {{ color: #888; font-size: 0.85em; margin-top: 12px; padding-bottom: 15px; border-bottom: 1px solid #333; line-height: 1.6; }}
+        
+        /* Setup Cards */
+        .setup-card {{ background-color: #2A2A2A; padding: 18px; border-radius: 10px; margin-top: 18px; border: 1px solid #333; }}
+        .setup-header {{ display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; flex-wrap: wrap; gap: 10px; }}
+        .setup-title {{ font-weight: bold; font-size: 1.1em; }}
+        .risk-label {{ color: #888; font-size: 0.75em; }}
+        
+        /* Layout */
+        .setup-layout {{ display: grid; grid-template-columns: 1fr 1.2fr; gap: 15px; }}
+        .strikes-section {{ min-width: 0; }}
+        .chart-section {{ min-width: 0; }}
+        
+        /* Strikes */
+        .setup-strikes {{ font-family: "SF Mono", Monaco, Consolas, monospace; font-size: 0.9em; line-height: 1.8; background: #1a1a1a; padding: 12px; border-radius: 6px; margin-bottom: 12px; }}
+        .sell {{ color: #FF5252; }}
+        .buy {{ color: #4CAF50; }}
+        .current-price {{ color: #666; display: block; margin: 8px 0; }}
+        
+        /* Metrics */
+        .setup-metrics {{ background-color: #1a1a1a; padding: 12px; border-radius: 6px; }}
+        .metric-row {{ display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #333; font-size: 0.85em; }}
         .metric-row:last-child {{ border-bottom: none; }}
         .metric-label {{ color: #888; }}
         .metric-value {{ font-weight: bold; }}
-        .sell {{ color: #FF5252; }}
-        .buy {{ color: #4CAF50; }}
         .profit {{ color: #4CAF50; }}
         .loss {{ color: #FF5252; }}
-        .stop-loss {{ font-size: 0.85em; color: #FFC107; margin-top: 15px; padding: 10px; background-color: rgba(255, 193, 7, 0.1); border-radius: 4px; }}
-        .chart-container {{ position: relative; height: 200px; }}
+        
+        /* Stop Loss */
+        .stop-loss {{ font-size: 0.75em; color: #FFC107; margin-top: 12px; padding: 8px; background-color: rgba(255, 193, 7, 0.1); border-radius: 4px; text-align: center; }}
+        
+        /* Chart */
+        .chart-container {{ position: relative; height: 180px; background: #1a1a1a; border-radius: 6px; padding: 10px; }}
+        
+        /* Mobile Responsive */
+        @media screen and (max-width: 768px) {{
+            body {{ padding: 10px; }}
+            .header h1 {{ font-size: 1.5em; }}
+            .meta-info {{ flex-direction: column; gap: 6px; }}
+            .meta-info span {{ display: block; text-align: center; }}
+            .stock-title {{ font-size: 1.1em; flex-direction: column; align-items: flex-start; }}
+            .stock-price {{ font-size: 1em; }}
+            .setup-layout {{ grid-template-columns: 1fr; gap: 12px; }}
+            .chart-container {{ height: 160px; }}
+            .setup-strikes {{ font-size: 0.8em; }}
+            .metric-row {{ font-size: 0.8em; }}
+            .setup-card {{ padding: 14px; }}
+            .setup-header {{ flex-direction: column; align-items: flex-start; }}
+            .risk-label {{ font-size: 0.7em; }}
+        }}
+        
+        @media screen and (max-width: 480px) {{
+            .header h1 {{ font-size: 1.3em; }}
+            .subtitle {{ font-size: 0.75em; }}
+            .card {{ padding: 15px; }}
+            .setup-card {{ padding: 12px; margin-top: 15px; }}
+            .chart-container {{ height: 140px; }}
+            .setup-strikes {{ font-size: 0.75em; padding: 10px; }}
+            .metric-row {{ padding: 5px 0; }}
+        }}
     </style>
 </head>
 <body>
@@ -178,10 +232,20 @@ html = f"""<!DOCTYPE html>
         document.querySelectorAll('.pnl-chart').forEach(canvas => {{
             const ctx = canvas.getContext('2d');
             const data = JSON.parse(canvas.dataset.chartData);
+            const isMobile = window.innerWidth <= 768;
             new Chart(ctx, {{
                 type: 'line',
-                data: {{ labels: data.labels, datasets: [{{ label: '盈亏 (P&L)', data: data.values, borderColor: data.maxProfit > 0 ? '#4CAF50' : '#FF5252', backgroundColor: data.maxProfit > 0 ? 'rgba(76, 175, 80, 0.1)' : 'rgba(255, 82, 82, 0.1)', fill: true, tension: 0.4, pointRadius: 0 }}] }},
-                options: {{ responsive: true, maintainAspectRatio: false, plugins: {{ legend: {{ display: false }} }}, scales: {{ x: {{ grid: {{ color: '#333' }}, ticks: {{ color: '#888' }} }}, y: {{ grid: {{ color: '#333' }}, ticks: {{ color: '#888' }} }} }}
+                data: {{ labels: data.labels, datasets: [{{ label: '盈亏 (P&L)', data: data.values, borderColor: data.maxProfit > 0 ? '#4CAF50' : '#FF5252', backgroundColor: data.maxProfit > 0 ? 'rgba(76, 175, 80, 0.1)' : 'rgba(255, 82, 82, 0.1)', fill: true, tension: 0.4, pointRadius: isMobile ? 0 : 0, borderWidth: isMobile ? 2 : 2 }}] }},
+                options: {{ 
+                    responsive: true, 
+                    maintainAspectRatio: false, 
+                    plugins: {{ legend: {{ display: false }}, tooltip: {{ enabled: true, mode: 'index', intersect: false }} }},
+                    scales: {{ 
+                        x: {{ grid: {{ color: '#333', display: isMobile }}, ticks: {{ color: '#888', maxRotation: 45, minRotation: 45, display: !isMobile }} }},
+                        y: {{ grid: {{ color: '#333' }}, ticks: {{ color: '#888' }} }}
+                    }},
+                    interaction: {{ mode: 'nearest', axis: 'x', intersect: false }}
+                }}
             }});
         }});
     </script>
